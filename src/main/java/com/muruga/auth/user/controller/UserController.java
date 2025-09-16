@@ -1,5 +1,6 @@
 package com.muruga.auth.user.controller;
 
+import com.muruga.auth.exception.APIExceptionHandler;
 import com.muruga.auth.user.dto.request.CreateUser;
 import com.muruga.auth.user.dto.request.GetUser;
 import com.muruga.auth.user.dto.response.CreateUserResponse;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/user")
-public class UserController {
+public class UserController implements APIExceptionHandler {
 
     private final UserService userService;
 

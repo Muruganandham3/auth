@@ -1,5 +1,6 @@
 package com.muruga.auth.user.service;
 
+import com.muruga.auth.exception.UserException;
 import com.muruga.auth.user.dto.request.CreateUser;
 import com.muruga.auth.user.dto.request.GetUser;
 import com.muruga.auth.user.dto.response.CreateUserResponse;
@@ -8,10 +9,8 @@ import com.muruga.auth.user.entity.User;
 import com.muruga.auth.user.enums.EUserStatus;
 import com.muruga.auth.user.mapper.UserMapper;
 import com.muruga.auth.user.repository.UserRepository;
-import com.muruga.auth.utils.ErrorConstant;
+import com.muruga.auth.utils.ErrorCodes;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class UserService {
@@ -40,7 +39,7 @@ public class UserService {
     }
 
     public UserResponse getUserById(GetUser getUser) {
-        User user= userRepository.findById(getUser.getUserId()).orElseThrow(() -> new RuntimeException(ErrorConstant.USER_NOT_FOUND));
+        User user= userRepository.findById(getUser.getUserId()).orElseThrow(() -> new UserException(ErrorCodes.USER_NOT_FOUND));
         return userMapper.entityToUserResponse(user);
     }
 }

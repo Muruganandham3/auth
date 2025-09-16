@@ -10,8 +10,8 @@ public enum ErrorCodes {
     PHONE_NUMBER_REQUIRED(104,ErrorConstant.PHONE_NUMBER_REQUIRED),
     PASSWORD_REQUIRED(105,ErrorConstant.PASSWORD_REQUIRED),
     PASSWORD_MIN_LENGTH(106,ErrorConstant.PASSWORD_MIN_LENGTH),
-    INVALID_EMAIL(107,ErrorConstant.INVALID_EMAIL);
-
+    INVALID_EMAIL(107,ErrorConstant.INVALID_EMAIL),
+    USER_NOT_FOUND(108,ErrorConstant.USER_NOT_FOUND);
     private final int code;
     private final String description;
 

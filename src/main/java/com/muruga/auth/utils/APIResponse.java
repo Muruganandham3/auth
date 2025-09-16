@@ -9,6 +9,7 @@ import java.util.List;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @AllArgsConstructor
 public class APIResponse {
     private String message;
@@ -19,8 +20,10 @@ public class APIResponse {
     @Getter
     @Setter
     @NoArgsConstructor
-    private static class ErrorData{
-        private String column;
+    @AllArgsConstructor
+    public static class ErrorData{
+        private int code;
+        private String field;
         private String description;
     }
 }
